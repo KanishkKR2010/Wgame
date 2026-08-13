@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Dominion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>WORLD DOMINION</h1>
+      <span id="status">Choose a territory to begin</span>
+    </div>
+    <div class="stats">
+      <span>💰 <b id="gold">500</b></span>
+      <span>🌾 <b id="food">300</b></span>
+      <span>👥 <b id="population">1000</b></span>
+      <span>⚔️ <b id="army">50</b></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-panel">
+      <div class="map-title">GLOBAL MAP — PROTOTYPE</div>
+      <svg id="map" viewBox="0 0 1000 600" aria-label="Strategy map">
+        <rect width="1000" height="600" class="ocean"/>
+        <path class="territory neutral" data-name="Northland" d="M80 90 L260 55 L340 140 L290 250 L110 230 Z"/>
+        <path class="territory neutral" data-name="Westoria" d="M90 270 L290 250 L340 360 L250 480 L90 420 Z"/>
+        <path class="territory neutral" data-name="Southreach" d="M250 480 L340 360 L460 410 L430 560 L280 545 Z"/>
+        <path class="territory neutral" data-name="Centralia" d="M340 140 L500 90 L560 220 L460 330 L290 250 Z"/>
+        <path class="territory neutral" data-name="Eastmark" d="M500 90 L700 70 L790 180 L650 270 L560 220 Z"/>
+        <path class="territory neutral" data-name="Desertia" d="M460 330 L650 270 L760 350 L680 470 L520 440 Z"/>
+        <path class="territory neutral" data-name="Oceania" d="M760 350 L900 320 L950 450 L820 520 L680 470 Z"/>
+        <path class="territory neutral" data-name="Frostland" d="M700 70 L900 80 L950 180 L790 180 Z"/>
+      </svg>
+      <div class="hint">Click a territory to select it. Select your territory, then create an army and attack an adjacent territory.</div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>Nation</h2>
+        <div id="selected">No territory selected</div>
+        <button id="claimBtn">Claim Territory — 100 💰</button>
+      </div>
+
+      <div class="card">
+        <h2>Military</h2>
+        <p>Army: <b id="armyPanel">50</b></p>
+        <button id="recruitBtn">Recruit 10 — 50 💰</button>
+        <button id="attackBtn">Attack Selected — 100 💰</button>
+      </div>
+
+      <div class="card">
+        <h2>Technology</h2>
+        <div class="tech">Agriculture <button data-tech="agriculture">Research 100 💰</button></div>
+        <div class="tech">Iron Working <button data-tech="iron">Research 150 💰</button></div>
+        <div class="tech">Industrialization <button data-tech="industry">Research 250 💰</button></div>
+      </div>
+
+      <div class="card log-card">
+        <h2>Event Log</h2>
+        <div id="log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
